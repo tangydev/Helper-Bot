@@ -1,0 +1,8 @@
+services:
+  security-bot:
+    env_file:
+      - .env
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
