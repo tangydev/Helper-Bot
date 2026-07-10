@@ -2,6 +2,7 @@ import discord
 import os
 from discord.ext import commands
 from dotenv import load_dotenv
+from modals.accept_rules_modal import WelcomeView
 from views.information_view import InformationView
 
 
@@ -14,12 +15,11 @@ class Bot(commands.Bot):
 
     async def setup_hook(self) -> None:
         self.add_view(InformationView(self))
+        self.add_view(WelcomeView())
 
-        try:
-            await self.load_extension("cogs.information_cog")
-            print(f"cogs.information_cog loaded successfully.")
-        except Exception as e:
-            print(f"Failed to load cogs.information_cog: {e}")
+        for cog in ["cogs.information_cog", "cogs.welcome_cog"]:
+            await self.load_extension(cog)
+            print(f"{cog} loaded successfully.")
 
     async def on_ready(self):
         await self.tree.sync()
