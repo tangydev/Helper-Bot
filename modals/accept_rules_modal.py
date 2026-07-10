@@ -12,7 +12,7 @@ class WelcomeView(View):
 
     @discord.ui.button(
         label="Click here to say hi!",
-        style=discord.ButtonStyle.primary,
+        style=discord.ButtonStyle.secondary,
         emoji="👋",
         custom_id="welcome:hi"
     )
@@ -23,10 +23,11 @@ class WelcomeView(View):
             icon_url=interaction.user.display_avatar.url,
         )
         welcome_embed.set_image(url=await get_random_greeting_url())
+
+        await interaction.response.send_message(
+            embed=welcome_embed
+        )
         
-        # Disable the button after use
-        button.disabled = True
-        await interaction.message.edit(view=self)
 
 class AcceptRulesModal(discord.ui.Modal):
     def __init__(self, bot):
