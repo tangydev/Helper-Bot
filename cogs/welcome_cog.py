@@ -13,22 +13,22 @@ class WelcomeCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
-    @commands.Cog.listener()
-    async def on_message(self, message):
-        if message.author.bot:
-            return
+    # @commands.Cog.listener()
+    # async def on_message(self, message):
+    #     if message.author.bot:
+    #         return
 
-        emoji_id = ""
-        if message.channel.id == int(os.getenv('DROPCHIEVEMENTS_CHANNEL_ID')):
-            if message.attachments:
-                emoji_id = get_random_drop_emoji()
-        elif message.channel.id == int(os.getenv('FLOOFS_CHANNEL_ID')):
-            if message.attachments:
-                emoji_id = get_random_floof_emoji()
-        else:
-            return
+    #     emoji_id = ""
+    #     if message.channel.id == int(os.getenv('DROPCHIEVEMENTS_CHANNEL_ID')):
+    #         if message.attachments:
+    #             emoji_id = get_random_drop_emoji()
+    #     elif message.channel.id == int(os.getenv('FLOOFS_CHANNEL_ID')):
+    #         if message.attachments:
+    #             emoji_id = get_random_floof_emoji()
+    #     else:
+    #         return
 
-        await message.add_reaction(emoji_id)
+    #     await message.add_reaction(emoji_id)
 
 def get_random_drop_emoji():
     emotes = [
