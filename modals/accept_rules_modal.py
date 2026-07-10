@@ -53,7 +53,7 @@ class AcceptRulesModal(discord.ui.Modal):
                 )
 
                 general_chat_channel = self.bot.get_channel(
-                    int(self.bot.config["GENERAL_CHAT_CHANNEL_ID"])
+                    847313026594897933
                 )
 
                 if general_chat_channel:
