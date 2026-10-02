@@ -17,7 +17,7 @@ class Bot(commands.Bot):
         self.add_view(InformationView(self))
         self.add_view(WelcomeView())
 
-        for cog in ["cogs.information_cog", "cogs.welcome_cog"]:
+        for cog in ["cogs.information_cog", "cogs.welcome_cog", "cogs.admin_cog"]:
             await self.load_extension(cog)
             print(f"{cog} loaded successfully.")
 
